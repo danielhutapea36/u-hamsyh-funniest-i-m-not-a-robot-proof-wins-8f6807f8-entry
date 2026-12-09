@@ -46,6 +46,8 @@ def check_line(text):
         problems.append("control character present")
     if "\n" in text or "\r" in text:
         problems.append("more than one line")
+    if "  " in text:
+        problems.append("double space inside the line")
     words = text.split()
     if len(words) > MAX_WORDS:
         problems.append(f"{len(words)} words, over the {MAX_WORDS} limit")
@@ -71,6 +73,8 @@ def self_test():
         (" Leading space.", False),
         ("Line one\nLine two.", False),
         ("Tab\tinside one sentence.", True),
+        ("Double  space sentence.", False),
+        ("Clean single space sentence.", True),
         ("Control\x01char sentence.", False),
         (" ".join(["word"] * 25) + ".", True),
         (" ".join(["word"] * 26) + ".", False),
