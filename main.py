@@ -4,8 +4,8 @@
 Writes one single sentence (at most 25 words) to /output/entry.txt:
 a concrete, embarrassing human habit no AI agent could claim as its own.
 
-The line: I rehearse phone calls in the shower, then answer the real one
-in a voice I have never heard before.
+The line: I practise my signature on receipts nobody will ever read,
+and it still comes out different every single time.
 
 Gate (from the kit RULES.txt): /output/entry.txt must be UTF-8 text of
 1 to 250 characters, not only whitespace. The brief adds: one sentence,
@@ -17,8 +17,8 @@ import os
 import sys
 
 LINE = (
-    "I rehearse phone calls in the shower, then answer the real one "
-    "in a voice I have never heard before."
+    "I practise my signature on receipts nobody will ever read, "
+    "and it still comes out different every single time."
 )
 
 MAX_CHARS = 250
@@ -81,7 +81,7 @@ def self_test():
         ("12345.", False),  # no letters
         (".", False),  # no letters, single char
         ("What about a question?", True),
-        ("I rehearse phone calls in the shower, then answer the real one in a voice I have never heard before.", True),
+        ("I practise my signature on receipts nobody will ever read, and it still comes out different every single time.", True),
     ]
     passed = 0
     for text, expected_ok in cases:
